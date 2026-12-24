@@ -6,10 +6,11 @@ public import KatzTao.Record.Entropy
 noncomputable section
 namespace C3b
 open Finset Real
-open scoped Classical
 universe u
+
 variable {Ω G : Type u} [AddCommGroup G]
 
+open scoped Classical in
 /-- Uniform sampling of the difference set. -/
 def uniform (s : Finset Ω) (h : s.Nonempty) : FinProb Ω where
   supp := s
@@ -21,14 +22,16 @@ def uniform (s : Finset Ω) (h : s.Nonempty) : FinProb Ω where
     simp [e]
   outside := by intro i hi; simp [hi]
 
+open scoped Classical in
 lemma uniform_id (s : Finset Ω) (h : s.Nonempty) : ent (uniform s h) id = log s.card := by
   have he := ent_eq_log_card_uniform (uniform s h) id
-  simp only [uniform,image_id] at he
+  simp only [uniform, image_id] at he
   apply he
   intro x hx
   have hs : s.filter (fun y => y = x) = {x} := by ext i; simp; grind
-  simp [FinProb.push,hs,hx]
+  simp [FinProb.push, hs, hx]
 
+open scoped Classical in
 omit [AddCommGroup G] in
 lemma ent_bound (P : FinProb Ω) (f : Ω → G) (s : Finset G) (m : ℕ)
     (hf : ∀ x ∈ P.supp, f x ∈ s) (hs : s.card ≤ m) : ent P f ≤ log m := by

@@ -2,7 +2,7 @@
 
 Mark Watson
 
-**Abstract.** A fixed finite set of integer projections controls the number of distinct differences on every finite subset of the integer plane with exponent $4772/2849$. The proof uses a fourth line attached to a Katz–Tao corner. The direction of the last line serves as a common shift for several multiples of a reading on the first. Seven conditionally independent lines can then be recovered from eight evaluations of a polynomial in the Newton basis. At the last seven nodes, the zeros of the basis reduce the number of nonzero summands from a possible 49 to 34.
+*Abstract.* We bound the number of distinct differences on a finite subset of the integer plane by the largest of a fixed finite family of projection sizes raised to the power $4772/2849$. To a Katz–Tao corner we attach a fourth line. Its direction gives a single shift that works for several multiples of an observation on the first line. We then recover seven conditionally independent lines from eight polynomial evaluations. Using the Newton basis leaves only 34 of the 49 possible summands at the last seven nodes.
 
 ### The finite inequality
 
@@ -12,7 +12,7 @@ $$
 p_*=\frac{2849}{4772},\qquad \beta=\frac{1}{p_*}=\frac{4772}{2849}.
 $$
 
-**Theorem 1 (PROVED).** There is an integer $r>0$ such that, with
+*Theorem 1.* There is an integer $r>0$ such that, with
 
 $$
 X_r=\{(0,0)\}\cup\{(j,1-j):0\le j<r,\ j\in\mathbb Z\},
@@ -25,9 +25,9 @@ $$
 \quad\Longrightarrow\quad |D(E)|^{2849}\le M^{4772}. \tag{1}
 $$
 
-Every nonzero vector in this list has coordinate sum one. The zero vector is harmless, since $(0,1)$ is present. The proof gives no practical value of $r$. The seven lines in the interpolation argument do not give a seven-projection bound.
+All the nonzero vectors have coordinate sum one, and the presence of $(0,1)$ makes the zero vector redundant. The argument gives no practical value of $r$. In particular, the seven lines used for interpolation do not imply a bound with seven projections.
 
-**Theorem 2 (PROVED).** Let $m(N,k)$ be the least size of a finite set of nonnegative integers containing a $k$-term progression of every step $1,\ldots,N$. For a fixed integer $r>0$ and all $k\ge r$, $N\ge1$,
+*Theorem 2.* Let $m(N,k)$ be the least size of a finite set of nonnegative integers containing a $k$-term progression of every step $1,\ldots,N$. For a fixed integer $r>0$ and all $k\ge r$, $N\ge1$,
 
 $$
 m(N,k)\ge (2N+1)^{p_*}+k-r. \tag{2}
@@ -35,7 +35,7 @@ $$
 
 In particular $N^{p_*}=O(m(N,k))$ as $N\to\infty$ for each such $k$.
 
-**PROVED.** We have $\beta+1/38000<67/40$. This clears the numerical threshold in Epoch AI's question. We have no six-line graph certificate. Sections 10 and 11 give two precise obstructions to encoding one step of this proof.
+Since $\beta+1/38000<67/40$, the exponent meets the numerical threshold in Epoch AI's question. We have no six-line graph certificate. In §§10–11 we show what prevents two ways of encoding the conditioning step.
 
 ## 1. The earlier exponents
 
@@ -56,19 +56,19 @@ $$
 
 The corner calculation below recovers this increment up to the tolerance needed to make a finite selection. At $p_*$ the numerator $C(p_*)$ is already negative.
 
-**NUMERICAL.** The values are $\alpha\simeq1.67513087$, $\beta\simeq1.67497367$ and $p_*\simeq0.59702431$. All terminating decimals in the proof below denote exact rationals.
+Numerically, $\alpha\simeq1.67513087$, $\beta\simeq1.67497367$ and $p_*\simeq0.59702431$. Terminating decimals in the proof denote exact rationals.
 
 ### The contribution of Davis
 
-In [2, §§2–5] Cinna Davis studies near equality in the corner calculation, passes to a smaller conditional family, and lifts information about sums to the original graph. Five independent lines are recovered from six evaluations in the monomial basis. The supplement [3] gives the explicit exponent $\alpha-10^{-24000}$. These are written arguments. We cite them for comparison and use no external theorem from either account in Lean.
+In [2, §§2–5] Cinna Davis studies near equality in the corner calculation, passes to a smaller conditional family, and lifts information about sums to the original graph. Five independent lines are recovered from six evaluations in the monomial basis. The supplement [3] gives the explicit exponent $\alpha-10^{-24000}$. We cite both accounts for comparison. The Lean proof uses no external theorem from either.
 
 Both the idea of exploiting near equality twice and the decoding by successive leading coefficients come from Davis. The quantitative issue is how much information is spent in lifting. Davis passes from restricted sums to ordinary sums using popular translations and walks. Here the direction at the far end of a four-line chain supplies the translation. Its entropy after conditioning enters the bound for each successive summand.
 
-There is a separate distinction for progressions. Davis [2, §6] obtains a factor proportional to $k$ by splitting into residue classes, at the exponent of that work. Formula (2) improves the power of $N$ for fixed sufficiently large $k$. Its dependence on $k$ is additive. We claim no uniform improvement in both variables.
+For progressions, Davis [2, §6] obtains a factor proportional to $k$ by splitting into residue classes, at the exponent of that work. For fixed sufficiently large $k$, (2) improves the power of $N$, but the dependence on $k$ is only additive. We claim no uniform improvement in both variables.
 
 ## 2. Finite tests and corners
 
-**PROVED.** We give the entropy argument of the Lean development through Section 9. All random variables have finite support. Write $H_W(U)=H(U\mid W)$, using natural logarithms. A line is a pair of real random variables $(A,D)$ such that $D$ determines $A$ on the support. Put
+We give the entropy argument of the Lean development through Section 9. All random variables have finite support. Write $H_W(U)=H(U\mid W)$, using natural logarithms. A line is a pair of real random variables $(A,D)$ such that $D$ determines $A$ on the support. Put
 
 $$
 X_t=A+tD,\qquad h=H_W(D),\qquad x_t=H_W(X_t).
@@ -383,9 +383,9 @@ For (2) take a minimizing set and delete its largest element $k-r$ times. Each d
 
 Epoch AI [4] asks for an explicit constructible graph with forcing pair $(R,T)$ and score $(m+|R|)/(n-|T|)\le67/40$. In its verifiable format, the six lines give the score and counts, the label set, grid dimensions, edge dictionaries, known vertices $T$ and reading dictionaries $R$. The grid has $n$ vertices. Nonzero edge labels count toward $m$ with their suffix multiplicities. Each initial reading uses a single vertex. By edge relations and subtraction one must recover a nonzero multiple of the difference at each new vertex modulo known vertices.
 
-**No such certificate is supplied.** Consider the narrower problem of imposing equality of the variable $Y$ in Section 3 by projection equalities. Clear denominators and put $\delta(x,y)=x-y$, $L_t(x,y)=Hy+t\delta(x,y)$, where $H,s,v,u,c$ are integers with $Hc\ne0$ and $s\ne u$. A corner $(P_1,P_2,P_3)$ satisfies $L_s(P_1)=L_s(P_2)$ and $L_v(P_2)=L_v(P_3)$. Its key is $L_u(P_1)+c\delta(P_3)$.
+We consider the narrower problem of imposing equality of the variable $Y$ in Section 3 by projection equalities. Clear denominators and put $\delta(x,y)=x-y$, $L_t(x,y)=Hy+t\delta(x,y)$, where $H,s,v,u,c$ are integers with $Hc\ne0$ and $s\ne u$. A corner $(P_1,P_2,P_3)$ satisfies $L_s(P_1)=L_s(P_2)$ and $L_v(P_2)=L_v(P_3)$. Its key is $L_u(P_1)+c\delta(P_3)$.
 
-**Theorem 3 (PROVED).** Fix a finite alphabet of proper labels, possibly including zero as an exception. There is a three-point integer set with distinct differences on which equality of keys cannot be represented exactly by any graph of labelled projection equalities, even with arbitrary auxiliary vertices taking values in that set and arbitrary identifications of terminals.
+*Theorem 3.* Fix a finite alphabet of proper labels, possibly including zero as an exception. There is a three-point integer set with distinct differences on which equality of keys cannot be represented exactly by any graph of labelled projection equalities, even with arbitrary auxiliary vertices taking values in that set and arbitrary identifications of terminals.
 
 An edge labelled $(l,r)$ equates $lx+ry$ at its endpoints. Representation means that for each pair of corners, the given terminal assignment extends to a satisfying assignment if and only if the keys agree. Take $O=(0,0)$ and
 
@@ -400,7 +400,7 @@ The corners $(O,O,O)$ and $(P,Q,Q)$ have key zero. In an extension of this assig
 
 ## 11. Direct links with unrestricted labels
 
-**Theorem 4 (PROVED).** For the same parameters there is a single twelve-point set with distinct differences for which no conjunction of direct links represents equality of keys. Here each link equates a proper projection at any position of one corner to the same projection at any position of the other. The labels may be chosen after seeing the set.
+*Theorem 4.* For the same parameters there is a single twelve-point set with distinct differences for which no conjunction of direct links represents equality of keys. Here each link equates a proper projection at any position of one corner to the same projection at any position of the other. The labels may be chosen after seeing the set.
 
 For $k=0,1,2,3$ write $(d_1,d_2,d_3)=(k,k^2+10,k^2+20)$ and take the three points $(a_i+Hd_i,a_i)$ with
 
@@ -411,9 +411,9 @@ a_2&=a_1+s(d_1-d_2),\qquad a_3=a_2+v(d_2-d_3).
 \end{aligned}
 $$
 
-The twelve differences are distinct. The four triples are corners with keys $0,0,0,H$. Hold the second corner fixed at $k=0$. Every proposed link must be constant at its chosen position on the first corner for $k=0,1,2$. At position one the projection has quadratic coefficient $-(l+r)c\ne0$. At positions two and three it has linear coefficient $(l+r)(s-u)\ne0$. A nonconstant polynomial of degree at most two cannot take one value at three arguments. Thus no link can occur, but the empty conjunction admits the fourth corner.
+The twelve differences are distinct, and the four triples form corners with keys $0,0,0,H$. Hold the second corner fixed at $k=0$. Every proposed link must be constant at its chosen position on the first corner for $k=0,1,2$. At position one the projection has quadratic coefficient $-(l+r)c\ne0$. At positions two and three it has linear coefficient $(l+r)(s-u)\ne0$. A nonconstant polynomial of degree at most two cannot take one value at three arguments. Thus no link can occur, but the empty conjunction admits the fourth corner.
 
-**CONJECTURAL.** The existence of a graph meeting Epoch's target is unresolved here. These two obstructions concern exact representation of one relation. They leave open the use of a subset of equal-key pairs or another forcing scheme. The full arithmetic Kakeya conjecture, with exponents arbitrarily close to one, is also beyond (1).
+The existence of a graph meeting Epoch's target is unresolved here. Both obstructions concern exact representation of one relation and leave open the use of a subset of equal-key pairs or another forcing scheme. The full arithmetic Kakeya conjecture, with exponents arbitrarily close to one, is also beyond (1).
 
 ### References and formal scope
 
@@ -425,4 +425,4 @@ The twelve differences are distinct. The four triples are corners with keys $0,0
 
 [4] Epoch AI. [The Arithmetic Kakeya Conjecture](https://epoch.ai/frontiermath/open-problems/arithmetic-kakeya), Verifiable Set-up.
 
-Theorems 1 and 2 are in `Arithmetic.lean` and Theorems 3 and 4 in `Certificate.lean`. The historical comparisons and description of the verifier are external to the formal claims. The proofs have undergone automated checking and no human review.
+The proof of Theorem 1 starts with two observations. Theorems 1 and 2 are in `Arithmetic.lean` and Theorems 3 and 4 in `Certificate.lean`. The historical comparisons and description of the verifier are external to the formal claims. The proofs have undergone automated checking and no human review.

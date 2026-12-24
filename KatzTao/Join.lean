@@ -7,27 +7,28 @@ public import KatzTao.Record.Entropy
 extends the self-copy in Record/Entropy.lean (see Record/LICENSE). -/
 noncomputable section
 open Finset Real C3b
-open scoped Classical
 namespace KatzTao.Flow
 
 variable {Ω Λ α β γ δ : Type} {P : FinProb Ω} {Q : FinProb Λ}
   {z : Ω → γ} {w : Λ → γ} {f : Ω → α} {g : Λ → β}
 
-abbrev pair (f : Ω → α) (g : Ω → β) (x : Ω) := (f x,g x)
+/-- Pair two observations on a common sample space. -/
+abbrev pair (f : Ω → α) (g : Ω → β) (x : Ω) := (f x, g x)
+/-- Joint observation on the same probability space. -/
 infixr:65 " ⋈ₑ " => pair
 
 lemma sub (P : FinProb Ω) (u : Ω → α) (v : Ω → β) :
     ent P (u ⋈ₑ v) ≤ ent P u + ent P v := by
-  have h := ent_submod (P := P) (z := fun _ => (0:ℕ)) (f := u) (g := v)
+  have h := ent_submod (P := P) (z := fun _ => (0 : ℕ)) (f := u) (g := v)
     (fun _ _ _ _ _ => rfl) (fun _ _ _ _ _ => rfl)
-  rw [ent_const,sub_zero,sub_nonneg] at h
+  rw [ent_const, sub_zero, sub_nonneg] at h
   exact h
 
 lemma shared {u : Ω → α} {v : Ω → β} {t : Ω → δ}
     (hu : Factors P z u) (hv : Factors P z v) (ht : Factors P t (u ⋈ₑ v)) :
     ent P t + ent P z ≤ ent P u + ent P v := by
   have h : 0 ≤ ent P u + ent P v - ent P z - ent P (u ⋈ₑ v) := ent_submod hu hv
-  linarith only [h,ent_le_of_factor ht]
+  linarith only [h, ent_le_of_factor ht]
 
 lemma chain {Ξ : Type} {R : FinProb Ξ} {j : Λ → α} {k : Ξ → α}
     (a : SameLaw P f Q j) (b : SameLaw Q j R k) : SameLaw P f R k :=
@@ -37,15 +38,17 @@ lemma lawEq {j : Λ → α} {k : Ω → α} (e : ∀ p ∈ P.supp, k p = f p)
     (a : SameLaw P f Q j) : SameLaw P k Q j :=
   fun t => (P.avg_congr fun i hi => congrArg t (e i hi)).trans (a t)
 
+open scoped Classical in
 private lemma pushEq (h : SameLaw P z Q w) (x : γ) : P.push z x = Q.push w x := by
-  rw [P.push_indicator,Q.push_indicator]
+  rw [P.push_indicator, Q.push_indicator]
   exact h (fun y => if y = x then 1 else 0)
 
+open scoped Classical in
 private def weight (P : FinProb Ω) (Q : FinProb Λ) (z : Ω → γ) (w : Λ → γ) (p : Ω × Λ) :=
   if w p.2 = z p.1 then P.w p.1 * Q.w p.2 / P.push z (z p.1) else 0
 
 private lemma leftSum (h : SameLaw P z Q w) (x : Ω) (hx : x ∈ P.supp) :
-    ∑ y ∈ Q.supp, weight P Q z w (x,y) = P.w x := by
+    ∑ y ∈ Q.supp, weight P Q z w (x, y) = P.w x := by
   simp only [weight, ← sum_filter, div_eq_mul_inv, ← sum_mul, ← mul_sum]
   rw [← div_eq_mul_inv]
   change P.w x * Q.push w (z x) / _ = _
@@ -55,14 +58,15 @@ private lemma leftSum (h : SameLaw P z Q w) (x : Ω) (hx : x ∈ P.supp) :
   exact mul_div_cancel_right₀ _ (P.push_pos z x hx e).ne'
 
 private lemma rightSum (h : SameLaw P z Q w) (y : Λ) (hy : y ∈ Q.supp) :
-    ∑ x ∈ P.supp, weight P Q z w (x,y) = Q.w y := by
+    ∑ x ∈ P.supp, weight P Q z w (x, y) = Q.w y := by
   refine Eq.trans ?_ (leftSum (P := Q) (Q := P) (z := w) (w := z) (fun t => (h t).symm) y hy)
   apply sum_congr rfl
   intro x _
   by_cases e : w y = z x
-  · simp [weight,e,pushEq h,mul_comm]
-  simp [weight,e,Ne.symm e]
+  · simp [weight, e, pushEq h, mul_comm]
+  simp [weight, e, Ne.symm e]
 
+open scoped Classical in
 private def prodLaw (h : SameLaw P z Q w) : FinProb (Ω × Λ) where
   supp := (P.supp ×ˢ Q.supp).filter fun p => w p.2 = z p.1
   w := weight P Q z w
@@ -86,17 +90,18 @@ private def prodLaw (h : SameLaw P z Q w) : FinProb (Ω × Λ) where
     split
     next e =>
       by_cases a : p.1 ∈ P.supp
-      · have b : p.2 ∉ Q.supp := fun b => hp (mem_filter.mpr ⟨mem_product.mpr ⟨a,b⟩,e⟩)
+      · have b : p.2 ∉ Q.supp := fun b => hp (mem_filter.mpr ⟨mem_product.mpr ⟨a, b⟩, e⟩)
         simp [Q.outside _ b]
       simp [P.outside _ a]
     rfl
 
 private lemma prodAvg (h : SameLaw P z Q w) (t : Ω × Λ → ℝ) : (prodLaw h).avg t =
-    ∑ x ∈ P.supp, ∑ y ∈ Q.supp, weight P Q z w (x,y) * t (x,y) := by
+    ∑ x ∈ P.supp, ∑ y ∈ Q.supp, weight P Q z w (x, y) * t (x, y) := by
   simp only [prodLaw, FinProb.avg, sum_filter, sum_product]
   apply sum_congr rfl; intro i _; apply sum_congr rfl; intro j _
   unfold weight; split <;> simp
 
+/-- A coupling with the prescribed marginals that identifies the common observations. -/
 structure Glue (P : FinProb Ω) (Q : FinProb Λ) (z : Ω → γ) (w : Λ → γ)
     (R : FinProb (Ω × Λ)) : Prop where
   mem : ∀ p ∈ R.supp, p.1 ∈ P.supp ∧ p.2 ∈ Q.supp ∧ w p.2 = z p.1
@@ -107,16 +112,17 @@ structure Glue (P : FinProb Ω) (Q : FinProb Λ) (z : Ω → γ) (w : Λ → γ)
     R.push (fun p => (f p.1, g p.2)) (f x, g y) =
       P.push f (f x) * Q.push g (g y) / P.push z (z x)
 
+open scoped Classical in
 theorem glue (h : SameLaw P z Q w) : ∃ R, Glue P Q z w R := by
   refine ⟨prodLaw h, ?_, ?_, ?_, ?_⟩
-  · simp [prodLaw,and_assoc]
+  · simp [prodLaw, and_assoc]
   · intro t
     rw [prodAvg]
     apply sum_congr rfl
     intro x hx
     simp only [← sum_mul, leftSum h x hx, id_eq]
   · intro t
-    rw [prodAvg,sum_comm]
+    rw [prodAvg, sum_comm]
     apply sum_congr rfl
     intro y hy
     simp only [← sum_mul, rightSum h y hy, id_eq]
@@ -142,7 +148,7 @@ lemma Glue.entR (h : Glue P Q z w R) (g : Λ → β) : ent R (fun p => g p.2) = 
   ent_eq_of_same_law (h.right.map g)
 
 lemma Glue.ci (h : Glue P Q z w R) (hf : Factors P z f) (hg : Factors Q w g) :
-    ent P f + ent Q g - ent P z - ent R (fun p => (f p.1,g p.2)) = 0 := by
+    ent P f + ent Q g - ent P z - ent R (fun p => (f p.1, g p.2)) = 0 := by
   rw [ent_avg, ent_avg, ent_avg, ent_avg]
   have hl (t : Ω → ℝ) : P.avg t = R.avg (fun p => t p.1) := (h.left t).symm
   have hr (t : Λ → ℝ) : Q.avg t = R.avg (fun p => t p.2) := (h.right t).symm
@@ -150,7 +156,7 @@ lemma Glue.ci (h : Glue P Q z w R) (hf : Factors P z f) (hg : Factors Q w g) :
     hl (fun x => -log (P.push z (z x))), ← R.avg_add, ← R.avg_sub, sub_eq_zero]
   apply le_antisymm <;> apply R.avg_mono <;> intro p hp hq
   all_goals
-    obtain ⟨a,b,c⟩ := h.mem p hp
+    obtain ⟨a, b, c⟩ := h.mem p hp
     have he := h.joint f g hf hg _ a _ b c
     have ht := R.push_pos (fun p => (f p.1, g p.2)) p hp hq
     rw [he] at ht
@@ -159,4 +165,5 @@ lemma Glue.ci (h : Glue P Q z w R) (hf : Factors P z f) (hg : Factors Q w g) :
     have hc : P.push z (z p.1) ≠ 0 := by intro e; simp [e] at ht
     simp only [he, log_div (mul_ne_zero ha hb) hc, log_mul ha hb]
     linarith
+
 end KatzTao.Flow

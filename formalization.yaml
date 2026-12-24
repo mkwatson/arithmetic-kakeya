@@ -2,10 +2,10 @@ version: "v0.4"
 project:
   name: "Arithmetic Kakeya below 1.675"
   description: >-
-    PROVED in Lean. A fixed finite family of proper integer projections,
-    together with zero, bounds the number D of distinct differences on
-    every finite subset of the integer plane by D^2849 ≤ M^4772 when
-    each image has size at most M. For a fixed positive r, progression
+    We prove D^2849 ≤ M^4772 for the number D of distinct differences on
+    a finite subset of the integer plane. Here M bounds every image size
+    for a fixed finite family of proper integer projections together with
+    the zero projection. For a fixed positive r, progression
     covers satisfy m(N,k) ≥ (2N+1)^(2849/4772) + k - r for k ≥ r and
     N ≥ 1. Two obstructions concern encoding a conditioning variable by
     projection equalities.
@@ -91,10 +91,10 @@ review:
   notes: >-
     An independent agent rebuilt and replayed the projection theorem and
     both progression results with Nanoda, and checked an alternative start
-    from two readings. This release uses that start. Nanoda separately
-    checked the export of all five release theorems, covering 21,008
-    declarations. The signatures and shared definitions matched across
-    separate Lean imports. No human review.
+    from two readings. The proof uses that start. In the original release audit,
+    Nanoda separately checked the export of the five theorems, covering
+    21,008 declarations. The five signatures and 13 shared definitions
+    matched across separate Lean imports. No human review.
 alignment:
   namespace: Kakeya
   statements:
