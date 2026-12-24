@@ -17,8 +17,10 @@ classification:
   msc2020: [11B30, 52C10]
 sources:
   - title: "Arithmetic Kakeya below 1.675"
-    type: original-proof
-    relationship: other
+    authors: ["Mark Watson"]
+    id: "https://doi.org/10.5281/zenodo.25589758"
+    type: preprint
+    relationship: formalizes
     location: "KAKEYA.pdf, Theorems 1 through 4"
     note: "Companion account. No claim of priority."
   - title: "New bounds for Kakeya problems"
