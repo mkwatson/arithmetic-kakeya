@@ -1,0 +1,121 @@
+version: "v0.4"
+project:
+  name: "Arithmetic Kakeya below 1.675"
+  description: >-
+    PROVED in Lean. A fixed finite family of proper integer projections,
+    together with zero, bounds the number D of distinct differences on
+    every finite subset of the integer plane by D^2849 ≤ M^4772 when
+    each image has size at most M. For a fixed positive r, progression
+    covers satisfy m(N,k) ≥ (2N+1)^(2849/4772) + k - r for k ≥ r and
+    N ≥ 1. Two obstructions concern encoding a conditioning variable by
+    projection equalities.
+  authors: ["Mark Watson"]
+  responsible_maintainers: ["Mark Watson"]
+  license: MIT
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [11B30, 52C10]
+sources:
+  - title: "Arithmetic Kakeya below 1.675"
+    type: original-proof
+    relationship: other
+    location: "KAKEYA.pdf, Theorems 1 through 4"
+    note: "Companion account. No claim of priority."
+  - title: "New bounds for Kakeya problems"
+    authors: ["Nets Hawk Katz", "Terence Tao"]
+    id: "https://arxiv.org/abs/math/0102135"
+    type: article
+    relationship: background
+    location: "Definition 3.1 and Theorem 4.1"
+    note: "Advanced iteration on corners and its cubic fixed point."
+  - title: "A strict improvement in the finite-slope sum-difference problem"
+    authors: ["Cinna Davis"]
+    id: "https://itsdavis.com/solved-conjectures/results/arithmetic-kakeya/strict/"
+    type: web post
+    relationship: adapts
+    location: "Sections 2 through 5"
+    note: "Near equality, lifting a conditional family and decoding by successive leading coefficients."
+  - title: "An explicit, very small gap in the sum-difference exponent"
+    authors: ["Cinna Davis"]
+    id: "https://itsdavis.com/solved-conjectures/results/arithmetic-kakeya/gap/"
+    type: web post
+    relationship: background
+    note: "Comparison with the earlier quantitative estimate."
+  - title: "The Arithmetic Kakeya Conjecture"
+    authors: ["Epoch AI"]
+    id: "https://epoch.ai/frontiermath/open-problems/arithmetic-kakeya"
+    type: web post
+    relationship: background
+    location: "Verifiable Set-up"
+    note: "The graph certificate requested there is outside this submission."
+related_formalizations:
+  - id: "https://github.com/mkwatson/four-slope-below-7-4"
+    relationship: builds-on
+    note: "Earlier KatzTao entropy and coupling infrastructure. The Apache 2.0 text is in KatzTao/LICENSE."
+  - id: "https://github.com/Dimweaker/c3b-katz-tao-5435582-2985125/tree/f1fde600a40895638dd1fa5d4051adcf8f8f33b1"
+    relationship: adapts
+    note: "Finite entropy, conditional copies and uniform sampling under the C3bRecord MIT license."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/37.lean"
+    relationship: adapts
+    note: "Progression predicates, cover minimum and interval construction, with Mathlib imports."
+status:
+  scope: >-
+    Five results are compared. The length threshold is existential.
+    The two obstructions concern exact equality of the mixed key on valid
+    corners. No graph certificate or general impossibility theorem is claimed.
+    The Challenge module contains five intentional proof placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["gpt-6.3-astra"]
+      tool_setup: "Developed the proof, formalized it in Lean with Mathlib, and prepared the paper and comparison files."
+    - method: agent
+      framework: Anthropic Claude
+      tool_setup: "Coordinated the research and verification tasks."
+  notes: "Mark Watson directed the work."
+fidelity:
+  divergences: >-
+    The integer conclusion permits repeated differences. The proof chooses
+    one representative per difference and uses a finite list of rational
+    times, then clears denominators. The progression bound is additive in k.
+    The compared projection statement quantifies over a finite list. The
+    interval shape of the witness follows from the construction in Arithmetic.
+review:
+  status: agent-reviewed
+  notes: >-
+    An independent agent rebuilt and replayed the projection theorem and
+    both progression results with Nanoda, and checked an alternative start
+    from two readings. This release uses that start. Nanoda separately
+    checked the export of all five release theorems, covering 21,008
+    declarations. The signatures and shared definitions matched across
+    separate Lean imports. No human review.
+alignment:
+  namespace: Kakeya
+  statements:
+    - source: "KAKEYA.pdf, Theorem 1, inequality (1)"
+      lean: Kakeya.arithmetic
+      module: Solution
+      status: proved
+      note: "KatzTao.Adv.Path.arithmetic uses the interval witness from KatzTao.Adv.Path.graph."
+    - source: "KAKEYA.pdf, Theorem 2, inequality (2)"
+      lean: Kakeya.newton_bound
+      module: Solution
+      status: proved
+    - source: "KAKEYA.pdf, Theorem 2, asymptotic consequence"
+      lean: Kakeya.newton_asymptotic
+      module: Solution
+      status: proved
+    - source: "KAKEYA.pdf, Theorem 3"
+      lean: Kakeya.no_edge_gadget
+      module: Solution
+      status: proved
+      note: "Fixed finite labels, arbitrary auxiliary vertices valued in the three-point input."
+    - source: "KAKEYA.pdf, Theorem 4"
+      lean: Kakeya.no_direct_links
+      module: Solution
+      status: proved
+      note: "Direct links with arbitrary proper labels on a single twelve-point input."

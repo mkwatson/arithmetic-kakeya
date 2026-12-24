@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kakeya.arithmetic",
+    "Kakeya.newton_bound",
+    "Kakeya.newton_asymptotic",
+    "Kakeya.no_edge_gadget",
+    "Kakeya.no_direct_links"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
